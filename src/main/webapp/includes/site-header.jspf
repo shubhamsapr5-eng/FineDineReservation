@@ -1,0 +1,74 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%! 
+    private String escapeHtml(String value) {
+        if (value == null) {
+            return "";
+        }
+
+        return value
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace("\"", "&quot;")
+            .replace("'", "&#39;");
+    }
+%>
+<%
+    String pageTitleValue = pageTitle != null ? pageTitle : "Fine Dine Reservation";
+    String activePageValue = activePage != null ? activePage : "";
+    String bodyClassValue = bodyClass != null ? bodyClass : "";
+    String contextPathValue = request.getContextPath();
+    String navUserName = (String) session.getAttribute("userName");
+%>
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitleValue %></title>
+    <script>
+        (function () {
+            try {
+                var storedTheme = localStorage.getItem('fineDineTheme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = storedTheme || (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="<%= contextPathValue %>/assets/css/style.css">
+</head>
+<body class="<%= bodyClassValue %>">
+    <div class="page-background" aria-hidden="true"></div>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="<%= contextPathValue %>/home.jsp" aria-label="Fine Dine home">
+                <span class="brand__mark">FD</span>
+                <span class="brand__text">
+                    <strong>Fine Dine</strong>
+                    <small>Reservation studio</small>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a class="<%= "home".equals(activePageValue) ? "is-active" : "" %>" href="<%= contextPathValue %>/home.jsp">Home</a>
+                <a class="<%= "reserve".equals(activePageValue) ? "is-active" : "" %>" href="<%= contextPathValue %>/reserve.jsp">Reserve</a>
+                <a class="<%= "login".equals(activePageValue) ? "is-active" : "" %>" href="<%= contextPathValue %>/login.jsp">Login</a>
+                <a class="<%= "register".equals(activePageValue) ? "is-active" : "" %>" href="<%= contextPathValue %>/register.jsp">Register</a>
+            </nav>
+            <div class="site-header__actions">
+                <% if (navUserName != null) { %>
+                    <div class="user-chip">
+                        <span class="user-chip__label">Welcome</span>
+                        <strong><%= escapeHtml(navUserName) %></strong>
+                    </div>
+                <% } %>
+                <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                    <span class="theme-toggle__label">Theme</span>
+                    <span class="theme-toggle__state" data-theme-label>Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="page-shell">

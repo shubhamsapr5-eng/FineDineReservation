@@ -1,0 +1,17 @@
+    </main>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div>
+                <strong>Fine Dine Reservation</strong>
+                <p>Elegant dining experiences, curated tasting menus, and a smoother booking flow.</p>
+            </div>
+            <div class="site-footer__links">
+                <a href="<%= request.getContextPath() %>/home.jsp">Home</a>
+                <a href="<%= request.getContextPath() %>/reserve.jsp">Reserve</a>
+                <a href="<%= request.getContextPath() %>/login.jsp">Login</a>
+            </div>
+        </div>
+    </footer>
+    <script src="<%= request.getContextPath() %>/assets/js/theme.js"></script>
+</body>
+</html>
